@@ -1,4 +1,5 @@
 import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { InstallButton } from './components/InstallButton'
 import { useZones } from './hooks/useZones'
 import { HomePage } from './pages/HomePage'
 import { ZoneDetailPage } from './pages/ZoneDetailPage'
@@ -85,6 +86,7 @@ export default function App() {
               <h1 className="topbar__title">Loading Dock Runner</h1>
             </div>
           </header>
+          <InstallButton />
           <Routes>
             <Route path="/" element={<HomePage zones={zones} pins={pins} />} />
             <Route

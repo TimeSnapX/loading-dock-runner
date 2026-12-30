@@ -11,6 +11,29 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Dock Runner" />
+    <script>
+      // Capture the install prompt even before the app bundle has loaded.
+      (function () {
+        var early = { prompt: null, installed: false, stop: function () {} };
+        function onBefore(event) {
+          event.preventDefault();
+          early.prompt = event;
+          early.installed = false;
+        }
+        function onInstalled() {
+          early.prompt = null;
+          early.installed = true;
+        }
+        early.stop = function () {
+          window.removeEventListener('beforeinstallprompt', onBefore);
+          window.removeEventListener('appinstalled', onInstalled);
+          delete window.__ldrEarlyInstall;
+        };
+        window.__ldrEarlyInstall = early;
+        window.addEventListener('beforeinstallprompt', onBefore);
+        window.addEventListener('appinstalled', onInstalled);
+      })();
+    </script>
     <title>Loading Dock Runner — TimeSnap</title>
   </head>
   <body>
